@@ -1,27 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #006b5f;
+  --primary-brand: #2dd4bf;
+  --primary-light: #62fae3;
+  --secondary-navy: #1e293b;
+  --accent: #ff6b6b;
+  --background: #f9f9f9;
+  --surface-white: #ffffff;
+  --on-surface: #1a1c1c;
+  --outline: #6b7a76;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-sora font-semibold px-6 py-3 rounded-lg
+           hover:bg-opacity-90 transition-all duration-200 hover:scale-[1.02]
+           hover:shadow-teal active:scale-[0.98] inline-flex items-center gap-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white font-sora font-semibold px-6 py-3 rounded-lg
+           hover:bg-opacity-90 transition-all duration-200 hover:scale-[1.02]
+           hover:shadow-coral active:scale-[0.98] inline-flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply border border-secondary-navy text-secondary-navy font-sora font-semibold
+           px-6 py-3 rounded-lg hover:bg-secondary-navy hover:text-white
+           transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           inline-flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-white rounded-xl p-6 shadow-card hover:shadow-modal
+           transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .section-padding {
+    @apply py-20 px-5 md:px-16;
+  }
+
+  .container-max {
+    @apply max-w-[1280px] mx-auto;
+  }
+
+  .section-label {
+    @apply text-primary-brand font-inter text-label-md uppercase tracking-[0.1em] font-semibold;
+  }
+
+  .section-title {
+    @apply font-sora font-bold text-secondary-navy;
+  }
+
+  .gradient-teal {
+    background: linear-gradient(135deg, #006b5f 0%, #2dd4bf 100%);
+  }
+
+  .gradient-bg {
+    background: linear-gradient(160deg, #ffffff 0%, #f0fdf9 40%, #f9f9f9 100%);
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #2dd4bf;
+  border-radius: 9999px;
+}
+
+/* Before/after slider */
+.before-after-slider {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+/* Blob background */
+.blob-bg {
+  filter: blur(60px);
+  opacity: 0.35;
 }
